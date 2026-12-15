@@ -1,0 +1,126 @@
+.form {
+  display: grid;
+  gap: 14px;
+}
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.field > span {
+  font-size: 12px;
+  font-weight: 750;
+  color: var(--ink-2);
+  letter-spacing: 0.02em;
+}
+.row3 {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 12px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.input {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--surface-2);
+  transition:
+    border-color 0.15s,
+    background 0.15s,
+    box-shadow 0.15s;
+}
+textarea.input {
+  height: auto;
+  padding: 10px 12px;
+  resize: vertical;
+  min-height: 74px;
+}
+.input:hover {
+  border-color: #ded3c8;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(238, 93, 131, 0.14);
+}
+.input--title {
+  height: 48px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 11px;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-weight: 650;
+  color: var(--ink-2);
+  transition: all 0.15s;
+}
+.pill i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c);
+}
+.pill:hover {
+  border-color: var(--c);
+}
+.pill.is-on {
+  background: color-mix(in srgb, var(--c) 14%, #fff);
+  border-color: var(--c);
+  color: var(--ink);
+}
+.swatches {
+  display: flex;
+  gap: 10px;
+}
+.swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1.5px var(--line);
+  transition:
+    transform 0.18s cubic-bezier(0.3, 1.8, 0.5, 1),
+    box-shadow 0.15s;
+}
+.swatch:hover {
+  transform: scale(1.15);
+}
+.swatch.is-on {
+  box-shadow: 0 0 0 2.5px var(--ink);
+  transform: scale(1.1);
+}
+.custom-reminder {
+  display: grid;
+  grid-template-columns: 90px 130px auto;
+  gap: 10px;
+  align-items: center;
+  margin-top: -4px;
+  color: var(--ink-2);
+  font-weight: 650;
+}
+.form__error {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff0f2;
+  color: #b8223f;
+  font-weight: 650;
+}

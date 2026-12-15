@@ -1,0 +1,25 @@
+appId: pt.axylendar.app
+productName: Axylendar
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - resources/**/*
+  - package.json
+artifactName: Axylendar-Setup-${version}.${ext}
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.png
+nsis:
+  oneClick: true
+  perMachine: false
+  deleteAppDataOnUninstall: false
+  shortcutName: Axylendar
+# Preparado para o futuro: macOS
+mac:
+  category: public.app-category.productivity
+  icon: resources/icon.png
+  target: dmg

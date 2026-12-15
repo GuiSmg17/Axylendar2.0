@@ -1,0 +1,151 @@
+.newday {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  animation: nd-life 3.6s ease-in-out forwards;
+  pointer-events: none;
+}
+@keyframes nd-life {
+  0% {
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.newday__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1d1840 0%, #3b2a6b 45%, #8a4f86 100%);
+  animation: nd-sky 3.6s ease-in-out forwards;
+}
+@keyframes nd-sky {
+  0%,
+  25% {
+    background: linear-gradient(180deg, #1d1840 0%, #3b2a6b 45%, #8a4f86 100%);
+  }
+  100% {
+    background: linear-gradient(180deg, #ffd6b8 0%, #ffb7c5 50%, #ffe9c9 100%);
+  }
+}
+.newday__stars i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation:
+    nd-twinkle 1.4s ease-in-out infinite,
+    nd-stars-out 3.6s ease-in forwards;
+}
+@keyframes nd-twinkle {
+  50% {
+    transform: scale(1.7);
+    opacity: 0.55;
+  }
+}
+@keyframes nd-stars-out {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  70%,
+  100% {
+    opacity: 0;
+  }
+}
+.newday__moon {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  margin-left: -32px;
+  color: #fff3c9;
+  filter: drop-shadow(0 0 22px rgba(255, 243, 201, 0.7));
+  animation: nd-moon 3.6s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
+}
+@keyframes nd-moon {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70vh) rotate(40deg);
+    opacity: 0;
+  }
+}
+.newday__sun {
+  position: absolute;
+  left: 50%;
+  bottom: -160px;
+  width: 280px;
+  height: 280px;
+  margin-left: -140px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff7d1 0%, #ffd070 50%, rgba(255, 190, 90, 0) 72%);
+  animation: nd-sun 3.6s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes nd-sun {
+  0%,
+  30% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-46vh);
+    opacity: 1;
+  }
+}
+.newday__text {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  animation: nd-text 3.6s ease-out forwards;
+}
+.newday__text small {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 0.3em;
+  font-weight: 800;
+  font-size: 14px;
+  opacity: 0.85;
+}
+.newday__text h1 {
+  margin: 10px 0 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 6vw, 64px);
+  letter-spacing: -0.02em;
+  text-shadow: 0 4px 30px rgba(40, 20, 70, 0.45);
+}
+@keyframes nd-text {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+    color: #fff;
+  }
+  22%,
+  38% {
+    opacity: 1;
+    transform: translateY(0);
+    color: #fff;
+  }
+  100% {
+    opacity: 1;
+    color: #4a2340;
+    text-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .newday__moon,
+  .newday__sun,
+  .newday__stars {
+    display: none;
+  }
+}

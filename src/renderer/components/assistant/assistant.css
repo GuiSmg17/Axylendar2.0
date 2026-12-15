@@ -1,0 +1,90 @@
+.assistant {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 12px;
+  padding: 16px 16px 14px 12px;
+  align-items: start;
+  background: linear-gradient(180deg, #fff 0%, #fff7f9 100%);
+  transition: background 0.6s;
+}
+.assistant.is-sleeping {
+  background: linear-gradient(180deg, #f6f3ff 0%, #ece7fb 100%);
+}
+.assistant__avatar {
+  display: grid;
+  place-items: center;
+  padding-top: 8px;
+}
+.assistant__who {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.assistant__who strong {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 650;
+}
+.assistant__who span {
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 650;
+}
+.assistant__bubble {
+  position: relative;
+  margin: 0 0 10px;
+  padding: 11px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px 16px 16px 16px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+  box-shadow: 0 6px 16px -12px rgba(74, 44, 60, 0.4);
+  animation: say 0.4s cubic-bezier(0.25, 1.4, 0.5, 1);
+  user-select: text;
+  max-height: 138px;
+  overflow: auto;
+}
+@keyframes say {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+.assistant__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-weight: 650;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.chip:hover {
+  background: var(--surface-2);
+}
+.chip:active {
+  transform: scale(0.97);
+}
+.chip--accent {
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+.chip--accent:hover {
+  background: #ffdce5;
+}

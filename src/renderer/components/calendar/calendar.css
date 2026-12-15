@@ -1,0 +1,349 @@
+.month {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: 16px 16px 12px;
+  min-height: 0;
+}
+.month__weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0 2px 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+  text-align: center;
+}
+.month__grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------------- célula de um dia */
+.cell {
+  position: relative;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-2);
+  text-align: left;
+  padding: 8px 9px;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.cell:hover {
+  border-color: #e3d9ce;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px -8px rgba(74, 44, 60, 0.3);
+}
+.cell.lv-light {
+  background: var(--load-light);
+}
+.cell.lv-busy {
+  background: var(--load-busy);
+}
+.cell.lv-packed {
+  background: var(--load-packed);
+}
+.cell--out {
+  opacity: 0.42;
+}
+.cell__num {
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--ink-2);
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  border-radius: 12px;
+  padding: 0 4px;
+}
+.cell--today .cell__num {
+  background: var(--accent-strong);
+  color: #fff;
+  box-shadow: 0 4px 10px -3px rgba(216, 63, 105, 0.7);
+}
+.cell--selected {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 2px rgba(238, 93, 131, 0.28),
+    0 10px 22px -12px rgba(216, 63, 105, 0.6);
+  background-image: linear-gradient(180deg, rgba(255, 232, 238, 0.9), rgba(255, 255, 255, 0));
+}
+.cell__dots {
+  position: absolute;
+  top: 12px;
+  right: 9px;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.cell__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: block;
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+}
+.cell__dots i.is-done {
+  opacity: 0.35;
+}
+.cell__dots b {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: var(--ink-3);
+  margin-left: 1px;
+}
+.cell--alldone::after {
+  content: '';
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  bottom: 0;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--mint);
+  opacity: 0.8;
+}
+
+/* --------------------------------------------------------------- legenda */
+.legend {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+  padding-top: 10px;
+  font-size: 12px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.legend__sw {
+  width: 14px;
+  height: 14px;
+  border-radius: 5px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  display: inline-block;
+}
+.legend__sw.lv-light {
+  background: var(--load-light);
+}
+.legend__sw.lv-busy {
+  background: var(--load-busy);
+}
+.legend__sw.lv-packed {
+  background: var(--load-packed);
+}
+
+/* --------------------------------------------------------------- personagem sobre o calendário */
+.mascot-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.walker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+.walker__lean {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.35s ease;
+  transform-origin: 50% 100%;
+}
+.walker__lean.is-right {
+  transform: rotate(8deg);
+}
+.walker__lean.is-left {
+  transform: rotate(-8deg);
+}
+.walker__pop {
+  width: 100%;
+  height: 100%;
+}
+.walker__btn {
+  pointer-events: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  filter: drop-shadow(0 6px 6px rgba(80, 30, 60, 0.18));
+}
+
+.bubble {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 4px);
+  width: max-content;
+  max-width: 196px;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  background: var(--ink);
+  color: #fff;
+  font-weight: 650;
+  font-size: 12.5px;
+  line-height: 1.25;
+  padding: 7px 11px;
+  border-radius: 12px;
+  box-shadow: 0 10px 22px -8px rgba(43, 36, 51, 0.55);
+  pointer-events: none;
+  animation: bubble-in 0.35s cubic-bezier(0.25, 1.6, 0.5, 1) both;
+  text-align: center;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--shift, 0px));
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: var(--ink);
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+.bubble--below {
+  bottom: auto;
+  top: calc(100% + 2px);
+}
+.bubble--below::after {
+  bottom: auto;
+  top: -4px;
+}
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px) scale(0.85);
+  }
+}
+
+.confetti {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  pointer-events: none;
+}
+.confetti span {
+  position: absolute;
+  width: 7px;
+  height: 11px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: confetti 1.3s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+}
+@keyframes confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 46px)) rotate(var(--rot));
+  }
+}
+
+/* --------------------------------------------------------------- vista anual */
+.year {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+}
+.mini {
+  padding: 12px 12px 10px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  min-height: 0;
+}
+.mini--current {
+  box-shadow:
+    0 0 0 2px rgba(238, 93, 131, 0.35),
+    var(--shadow-1);
+}
+.mini__title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: capitalize;
+  text-align: left;
+}
+.mini__title:hover span {
+  color: var(--accent-strong);
+}
+.mini__title small {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-radius: 8px;
+  padding: 1px 7px;
+}
+.mini__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  align-content: start;
+}
+.mini__day {
+  aspect-ratio: 1.15;
+  border-radius: 6px;
+  font-size: 10.5px;
+  font-weight: 650;
+  color: var(--ink-2);
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.mini__day:hover {
+  background: var(--bg-soft);
+}
+.mini__day.lv-light {
+  background: #ffefd9;
+}
+.mini__day.lv-busy {
+  background: #ffd8b8;
+}
+.mini__day.lv-packed {
+  background: #ffb9ae;
+}
+.mini__day.is-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.mini__day.is-today {
+  background: var(--accent-strong);
+  color: #fff;
+}
+
+/* Axy 3D: o canvas é um pouco maior do que a caixa para não cortar guelras e cauda */
+.walker__btn .mx3 {
+  margin: -6% 0 0 -7.5%;
+  pointer-events: none;
+}

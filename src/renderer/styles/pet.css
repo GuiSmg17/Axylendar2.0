@@ -1,0 +1,132 @@
+html,
+body.floating {
+  background: transparent !important;
+}
+body.floating {
+  overflow: hidden;
+}
+.pet-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.pet {
+  position: absolute;
+  bottom: 0;
+  width: 52px;
+  height: 52px;
+}
+.pet-btn {
+  pointer-events: auto;
+  display: block;
+  width: 52px;
+  height: 52px;
+  filter: drop-shadow(0 4px 4px rgba(60, 20, 50, 0.2));
+  cursor: pointer;
+}
+.pet-btn .mx {
+  display: block;
+}
+.pet-btn.act-walk .mx {
+  animation: pet-bob 0.5s ease-in-out infinite;
+}
+.pet-btn.act-alert .mx {
+  animation: mx-hop 0.5s ease-in-out infinite;
+}
+@keyframes pet-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+.pet-bubble {
+  pointer-events: auto;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  width: max-content;
+  max-width: 224px;
+  transform: translateX(calc(-50% + var(--shift, 0px)));
+  background: #2b2433;
+  color: #fff;
+  font: 650 12.5px/1.35 'Segoe UI', system-ui, sans-serif;
+  padding: 9px 12px;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px -8px rgba(43, 36, 51, 0.6);
+  text-align: center;
+  cursor: pointer;
+  animation: pet-say 0.35s cubic-bezier(0.25, 1.6, 0.5, 1) both;
+}
+.pet-bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - var(--shift, 0px));
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: #2b2433;
+  transform: translateX(-50%) rotate(45deg);
+  border-radius: 2px;
+}
+@keyframes pet-say {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-50% + var(--shift, 0px))) translateY(6px) scale(0.85);
+  }
+}
+
+/* a barra de tarefas aparece: salto para cima dela; desaparece: cai um degrau e amortece */
+.pet.tb-up .pet-btn {
+  animation: pet-jump 0.55s cubic-bezier(0.3, 0, 0.4, 1);
+}
+.pet.tb-down .pet-btn {
+  animation: pet-land 0.5s ease-out 0.28s;
+}
+@keyframes pet-jump {
+  0% { transform: translateY(0) scale(1.06, 0.92); }
+  35% { transform: translateY(-26px) scale(0.96, 1.06); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes pet-land {
+  0% { transform: translateY(0) scale(1.1, 0.86); }
+  55% { transform: translateY(-4px) scale(0.98, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* espreitar pelo lado do ecrã: o Axy fica deitado de lado com a cabeça virada para dentro */
+.pet-rot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.25s ease;
+}
+.pet-rot.peek-left {
+  transform: rotate(90deg);
+}
+.pet-rot.peek-right {
+  transform: rotate(-90deg);
+}
+.pet-confetti {
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.pet-confetti span {
+  position: absolute;
+  width: 4px;
+  height: 6px;
+  border-radius: 1px;
+  animation: pet-confetti 1.5s ease-out both;
+}
+@keyframes pet-confetti {
+  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translate(var(--dx), calc(var(--dy) + 36px)) rotate(var(--r)); opacity: 0; }
+}
